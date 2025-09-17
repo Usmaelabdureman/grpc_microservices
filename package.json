@@ -1,0 +1,31 @@
+{
+  "name": "grpc-microservices",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start:user": "node user_service.js",
+    "start:user:alt": "cross-env USER_SERVICE_PORT=50052 node user_service.js",
+    "start:order": "node order_service.js",
+    "start:both": "concurrently \"npm:serve:user\" \"npm:serve:order\"",
+    "start:both:alt": "concurrently \"npm:serve:user:alt\" \"npm:serve:order:alt\"",
+    "serve:user": "cross-env USER_SERVICE_PORT=50051 node user_service.js",
+    "serve:user:alt": "cross-env USER_SERVICE_PORT=50052 node user_service.js",
+    "serve:order": "cross-env USER_SERVICE_HOST=localhost USER_SERVICE_PORT=50051 ORDER_SERVICE_PORT=3000 node order_service.js",
+    "serve:order:alt": "cross-env USER_SERVICE_HOST=localhost USER_SERVICE_PORT=50052 ORDER_SERVICE_PORT=3000 node order_service.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.0",
+    "@grpc/proto-loader": "^0.8.0",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.0.0"
+  }
+}
